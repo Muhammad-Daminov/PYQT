@@ -107,7 +107,7 @@ class MyWindow(QMainWindow):
         filter_h_lay.addWidget(self.search_btn)
         filter_h_lay.addWidget(self.delete_btn)
 
-
+        
         self.table = QTableWidget()
         self.table.setColumnCount(6)
         self.table.setHorizontalHeaderLabels(["ID", "Sana", "Tolov", "Tolov turi", "Izoh", "Summa"])
@@ -168,10 +168,10 @@ class MyWindow(QMainWindow):
                     val = float(row['amount'])
 
                     if row['op_type'] == "Kirim":
-                        op_item.setForeground(QColor("#3ce709ba"))
+                        op_item.setForeground(QColor("#27ae60"))
                         kirim += val
                     else:
-                        op_item.setForeground(QColor("#d40909e3"))
+                        op_item.setForeground(QColor("red"))
                         chiqim += val
 
                     self.table.setItem(i, 3, op_item)
@@ -189,32 +189,31 @@ class MyWindow(QMainWindow):
             money = self.money_in.text()
             izoh = self.izoh_in.text()
             
-            # Ma'lumot to'liqligini tekshirish
             if not money or not izoh:
                 QMessageBox.warning(self, "Diqqat", "Izoh va Summa maydonlarini to'ldiring!")
                 return
                 
             conn = pymysql.connect(**self.db_sql)
             with conn.cursor() as cursor:
-                # 5 ta ustun: date_val, payment_type, op_type, category, amount
+               
                 sql = "INSERT INTO finance_records (date_val, payment_type, op_type, category, amount) VALUES (%s, %s, %s, %s, %s)"
                 
-                # 5 ta qiymat yuboramiz
+              
                 cursor.execute(sql, (
                     datetime.now().date(), 
                     self.pay.currentText(), 
-                    self.in_out.currentText(), # Kirim/Chiqim tanlovi
+                    self.in_out.currentText(), 
                     izoh, 
                     float(money)
                 ))
                 conn.commit()
                 conn.close()
 
-            # Inputlarni tozalash
+            
             self.izoh_in.clear()
             self.money_in.clear()
             
-            # Jadvalni yangilash
+           
             self.data()
             QMessageBox.information(self, "Muvaffaqiyatli", "Ma'lumot saqlandi!")
             
