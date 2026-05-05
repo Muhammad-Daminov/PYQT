@@ -128,12 +128,7 @@ class MyWindow(QMainWindow):
         self.main_lay.addWidget(in_frame)
         self.main_lay.addWidget(filter_frame)
         self.main_lay.addWidget(self.table)
-        self.main_lay.addWidget(self.summary_card)
-
-        
-
-        # self.main_lay.addWidget(in_frame)
-        # self.main_lay.addStretch()         
+        self.main_lay.addWidget(self.summary_card)      
 
 
         
